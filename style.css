@@ -1,0 +1,44 @@
+body {
+  background: #111;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+#seconds{
+  color: #FF3C38;
+}
+.timer-box {
+  display: flex;
+  font-size: 60px;
+}
+
+.digit {
+  width: 80px;
+  height: 70px;
+  overflow: hidden;
+  text-align: center;
+  position: relative;
+}
+
+.digit span {
+  display: block;
+}
+
+/* Slide-up animation only when triggered */
+.animate {
+  animation: slideUp 0.45s ease;
+}
+
+@keyframes slideUp {
+  0% {
+    transform: translateY(40px);
+    opacity: 0;
+  }
+  100% {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

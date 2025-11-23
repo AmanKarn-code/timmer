@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>10x Speed Countdown Timer</title>
+
+<!-- Google Font: Orbitron -->
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background: black;
+        color: #00ff00;
+        /* font-family: 'Orbitron', monospace; */
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+        font-weight: 500;
+    }
+
+    #timer {
+        font-size: 6rem;
+        margin-bottom: 25px;
+        letter-spacing: 3px;
+    }
+
+    input {
+        background: black;
+        border: 2px solid #00ff00;
+        color: #00ff00;
+        padding: 8px 15px;
+        font-size: 1.2rem;
+        width: 150px;
+        text-align: center;
+        margin-bottom: 20px;
+        font-family: 'Orbitron', monospace;
+    }
+
+    button {
+        background: transparent;
+        border: 2px solid #00ff00;
+        color: #00ff00;
+        padding: 10px 25px;
+        font-size: 1.2rem;
+        margin: 0 10px;
+        cursor: pointer;
+        font-family: 'Orbitron', monospace;
+    }
+
+    button:hover {
+        background: #00ff00;
+        color: black;
+    }
+</style>
+
+</head>
+<body>
+
+<div id="timer">12:00</div>
+
+<input type="number" id="setMin" placeholder="Minutes" min="1">
+
+<button onclick="applyTimer()">SET TIMER</button>
+<button onclick="startTimer()">START</button>
+<button onclick="stopTimer()">STOP</button>
+<button onclick="resetTimer()">RESET</button>
+
+<script>
+let minutes = 12;
+let seconds = 0;
+
+let interval = null;
+
+// 10× FAST SPEED = every 100ms subtract 1 second
+const SPEED = 100;
+
+function updateDisplay() {
+    document.getElementById("timer").innerText =
+        String(minutes).padStart(2, '0') + ":" +
+        String(seconds).padStart(2, '0');
+}
+
+function tick() {
+    if (minutes === 0 && seconds === 0) {
+        stopTimer();
+        return;
+    }
+
+    if (seconds === 0) {
+        minutes--;
+        seconds = 59;
+    } else {
+        seconds--;
+    }
+
+    updateDisplay();
+}
+
+function startTimer() {
+    if (interval) return;
+    interval = setInterval(tick, SPEED);
+}
+
+function stopTimer() {
+    clearInterval(interval);
+    interval = null;
+}
+
+function resetTimer() {
+    stopTimer();
+    minutes = 12;
+    seconds = 0;
+    updateDisplay();
+}
+
+function applyTimer() {
+    let val = parseInt(document.getElementById("setMin").value);
+    if (!val || val < 1) return;
+
+    stopTimer();
+    minutes = val;
+    seconds = 0;
+    updateDisplay();
+}
+
+updateDisplay();
+</script>
+
+</body>
+</html>
